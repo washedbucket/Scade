@@ -1,0 +1,22 @@
+[package]
+name = "scade-app"
+description = "Scade as a desktop app: the agents connected to the MCP servers on this computer and what they did"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["app"]
+app = ["dep:lwlaf"]
+
+[[bin]]
+name = "scade-gui"
+path = "src/main.rs"
+required-features = ["app"]
+
+[dependencies]
+lwlaf = { workspace = true, optional = true }
+extras-mcp.workspace = true
+serde_json.workspace = true

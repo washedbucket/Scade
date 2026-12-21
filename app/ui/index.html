@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+The one page of the app. The top bar is the window frame that `winctl.js` fills with the window buttons.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scade</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<header class="winbar" data-window-bar><span data-tauri-drag-region>Scade</span></header>
+<main id="page">
+  <header class="top">
+    <div>
+      <h1>Agents</h1>
+      <p class="sub">Every agent connected to an MCP server of Cascade on this computer, and the tools it called.</p>
+    </div>
+    <div class="actions"><button class="btn" id="forget">Forget ended</button></div>
+  </header>
+  <p id="note" class="hint"></p>
+  <div class="split">
+    <ul id="sessions" class="list" aria-label="Connections"></ul>
+    <section id="calls" class="list" aria-live="polite" aria-label="Tool calls"></section>
+  </div>
+</main>
+<script src="winctl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

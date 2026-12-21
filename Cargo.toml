@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["crates/scade-graph", "crates/scade", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "BSD-3-Clause"
+repository = "https://github.com/washedbucket/Scade"
+
+[workspace.dependencies]
+anyhow = { package = "anyfault", path = "../Libs/crates/anyfault", version = "0.1.0" }
+serde = { package = "marshl", path = "../Libs/crates/marshl", features = ["derive"] }
+serde_json = { package = "marshl-json", path = "../Libs/crates/marshl-json" }
+regex = { package = "rexa", path = "../Libs/crates/rexa" }
+rayon = { package = "crewpar", path = "../Libs/crates/crewpar", version = "0.1.0" }
+clap = { package = "argwise", path = "../Libs/crates/argwise", features = ["derive"] }
+extras-sha2 = { path = "../Libs/crates/extras-sha2" }
+extras-mcp = { path = "../Libs/crates/extras-mcp" }
+lwlaf = { path = "../LwLaF/lwlaf" }
+tree-sitter = { package = "parsegrove", path = "../Libs/crates/parsegrove" }
+tree-sitter-rust = { package = "parsegrove-rust", path = "../Libs/crates/parsegrove-rust" }
+tree-sitter-python = { package = "parsegrove-python", path = "../Libs/crates/parsegrove-python" }
+tree-sitter-javascript = { package = "parsegrove-javascript", path = "../Libs/crates/parsegrove-javascript" }
+tree-sitter-typescript = { package = "parsegrove-typescript", path = "../Libs/crates/parsegrove-typescript" }
+tree-sitter-go = { package = "parsegrove-go", path = "../Libs/crates/parsegrove-go" }
+tree-sitter-java = { package = "parsegrove-java", path = "../Libs/crates/parsegrove-java" }
+tree-sitter-c = { package = "parsegrove-c", path = "../Libs/crates/parsegrove-c" }
+tree-sitter-cpp = { package = "parsegrove-cpp", path = "../Libs/crates/parsegrove-cpp" }
+
+[profile.release]
+# No debug info, debug assertions or overflow checks: the release defaults.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
